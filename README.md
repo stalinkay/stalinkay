@@ -1,13 +1,13 @@
-# Stalin Kay
+<p align="center">
+<img src="./assets/header.svg" width="100%" align="top" alt="Stalin Kay. I build apps for iPhone, iPad, Mac, and Android.">
+<img src="./assets/links.svg" width="100%" align="top" alt="Links">
+<a href="https://bio.stalinkay.com/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=developer_profiles&amp;utm_content=bio"><img src="./assets/bio.svg" width="50%" align="top" alt="Bio"></a><a href="https://www.stalinkay.com/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=developer_profiles&amp;utm_content=business"><img src="./assets/business.svg" width="50%" align="top" alt="Business website"></a>
+<a href="https://x.com/stalinkay"><img src="./assets/x.svg" width="25%" align="top" alt="X"></a><a href="https://www.threads.com/@stalinkay"><img src="./assets/threads.svg" width="25%" align="top" alt="Threads"></a><a href="https://na.linkedin.com/in/stalinkay"><img src="./assets/linkedin.svg" width="25%" align="top" alt="LinkedIn"></a><a href="https://www.instagram.com/stalinkay"><img src="./assets/instagram.svg" width="25%" align="top" alt="Instagram"></a>
+<img src="./assets/projects.svg" width="100%" align="top" alt="Projects">
+<a href="https://achieve.stalinkay.com/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=developer_profiles&amp;utm_content=achieve"><img src="./assets/achieve.svg" width="50%" align="top" alt="ACHIEVE. Find ideas to grow your business."></a><a href="https://achieve.stalinkay.com/posts/font-wizard-pro-is-back/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=developer_profiles&amp;utm_content=font-wizard"><img src="./assets/font-wizard.svg" width="50%" align="top" alt="Font Wizard Pro. Find and organize your fonts."></a>
+<a href="https://store.stalinkay.com/ica/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=developer_profiles&amp;utm_content=planners"><img src="./assets/planners.svg" width="50%" align="top" alt="ICA Planners. Make a plan and review your progress."></a><a href="https://store.stalinkay.com/ica/method-guide/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=developer_profiles&amp;utm_content=guide"><img src="./assets/guide.svg" width="50%" align="top" alt="ICA Guide. Choose a goal and plan your first step."></a>
+<img src="./assets/stack.svg" width="100%" align="top" alt="Tech stack. Languages: Swift, Objective-C, JavaScript, TypeScript, Python, Kotlin, Dart. App frameworks: SwiftUI, UIKit, Flutter, Jetpack Compose. Databases: SQLite, MariaDB, PostgreSQL. Web frontend: Tailwind CSS, Zola.">
+<img src="./assets/footer.svg" width="100%" align="top" alt="">
+</p>
 
-I build apps for iPhone, iPad, and Mac. I also write about growing a business and make planners that help you turn a goal into a plan.
-
-[Read my bio](https://bio.stalinkay.com/)
-
-## Apps and tools
-
-- [ACHIEVE](https://achieve.stalinkay.com/posts/achieve-business-strategy-app/) gives you business ideas you can put to work.
-- [Font Wizard Pro](https://achieve.stalinkay.com/posts/font-wizard-pro-is-back/) helps you organize and install custom fonts.
-- [ICA Planners](https://store.stalinkay.com/ica/) help you choose what matters today and review what you got done.
-
-[Read the ACHIEVE blog](https://achieve.stalinkay.com/) · [Visit my website](https://www.stalinkay.com/)
+Profile design adapted from [Giorgi Kobaidze](https://github.com/georgekobaidze/georgekobaidze). [MIT license](LICENSE).
