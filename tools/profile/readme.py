@@ -10,6 +10,28 @@ ALTS = {"header":"Stalin Kay. Software Engineer, Marketer, and Music Producer. I
         "links":"Links", "projects":"Projects", "stack":stack_description(), "footer":""}
 CREDIT = "https://github.com/georgekobaidze/georgekobaidze"
 
+PUBLIC_COPY = {'github': {'title': 'About Stalin Kay',
+            'intro': 'I’m a software engineer, marketer, and music producer. I build apps for '
+                     'iPhone, iPad, Mac, and Android.',
+            'projectHeading': 'Featured projects',
+            'items': [['achieve', 'ACHIEVE', 'Find ideas to grow your business.'],
+                      ['font-wizard', 'Font Wizard Pro', 'Find, install, and manage your fonts.'],
+                      ['planners', 'ICA Planners', 'Turn your goals into plans you can review.'],
+                      ['guide', 'Free ICA Guide', 'Choose a goal and plan your first step.']],
+            'bio': 'More about me'},
+ 'gitlab': {'title': 'About Stalin Kay',
+            'intro': 'I build apps for iPhone, iPad, Mac, and Android. I also work in marketing '
+                     'and music production.',
+            'projectHeading': 'Apps and planning tools',
+            'items': [['achieve', 'ACHIEVE', 'Get practical ideas for growing your business.'],
+                      ['font-wizard',
+                       'Font Wizard Pro',
+                       'Keep your fonts organized and ready to use.'],
+                      ['planners', 'ICA Planners', 'Plan your work and review your progress.'],
+                      ['guide', 'Free ICA Guide', 'Pick one goal and decide what to do first.']],
+            'bio': 'More about me'}}
+
+
 def rows_for(site):
     if site == "gitlab":
         return (("header",),("links",),tuple(p[0] for p in PRIMARY),
@@ -24,9 +46,27 @@ def block(row, site):
         desc, url = LINKS[k] if k in LINKS else (ALTS[k], None)
         img = f'<img src="./assets/{k}.svg" width="{100//len(row)}%" align="top" alt="{escape(desc,quote=True)}">'
         if url and (".stalinkay.com/" in url):
-            url += "?" + urlencode({"utm_source":site, "utm_medium":"referral", "utm_campaign":"developer_profiles", "utm_content":k})
+            url = referral(url, site, k)
         out.append(f'<a href="{escape(url,quote=True)}">{img}</a>' if url else img)
     return "".join(out)
+
+
+def referral(url, site, key):
+    return url + "?" + urlencode({"utm_source":site, "utm_medium":"referral",
+        "utm_campaign":"developer_profiles", "utm_content":key})
+
+
+def public_text(site):
+    copy = PUBLIC_COPY[site]
+    rows = [f"## {copy['title']}", "", copy["intro"], "",
+            f"### {copy['projectHeading']}", ""]
+    for key, title, description in copy["items"]:
+        url = referral(LINKS[key][1], site, f"{key}_text")
+        rows.append(f"- [{title}]({url}): {description}")
+    bio_url = referral(LINKS["bio"][1], site, "bio_text")
+    rows.extend(("", f"[{copy['bio']}]({bio_url})", ""))
+    return "\n".join(rows)
+
 
 def main():
     import argparse
@@ -37,7 +77,7 @@ def main():
     args=p.parse_args()
     args.out.parent.mkdir(parents=True,exist_ok=True)
     rows=[block(r,args.edition) for r in rows_for(args.edition)]
-    args.out.write_text('<p align="center">\n'+'\n'.join(rows)+'\n</p>\n\n'
+    args.out.write_text('<p align="center">\n'+'\n'.join(rows)+'\n</p>\n\n'+public_text(args.edition)+'\n'
         f'Profile design adapted from [Giorgi Kobaidze]({CREDIT}). [MIT license](LICENSE).\n',encoding="utf-8")
 
 if __name__=="__main__":

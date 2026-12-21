@@ -10,4 +10,17 @@
 <img src="./assets/footer.svg" width="100%" align="top" alt="">
 </p>
 
+## About Stalin Kay
+
+I’m a software engineer, marketer, and music producer. I build apps for iPhone, iPad, Mac, and Android.
+
+### Featured projects
+
+- [ACHIEVE](https://achieve.stalinkay.com/?utm_source=github&utm_medium=referral&utm_campaign=developer_profiles&utm_content=achieve_text): Find ideas to grow your business.
+- [Font Wizard Pro](https://achieve.stalinkay.com/posts/font-wizard-pro-is-back/?utm_source=github&utm_medium=referral&utm_campaign=developer_profiles&utm_content=font-wizard_text): Find, install, and manage your fonts.
+- [ICA Planners](https://store.stalinkay.com/ica/?utm_source=github&utm_medium=referral&utm_campaign=developer_profiles&utm_content=planners_text): Turn your goals into plans you can review.
+- [Free ICA Guide](https://store.stalinkay.com/ica/method-guide/?utm_source=github&utm_medium=referral&utm_campaign=developer_profiles&utm_content=guide_text): Choose a goal and plan your first step.
+
+[More about me](https://bio.stalinkay.com/?utm_source=github&utm_medium=referral&utm_campaign=developer_profiles&utm_content=bio_text)
+
 Profile design adapted from [Giorgi Kobaidze](https://github.com/georgekobaidze/georgekobaidze). [MIT license](LICENSE).
