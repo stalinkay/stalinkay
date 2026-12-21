@@ -286,9 +286,10 @@ def build_link_button(k, buttons, size, gap):
 
 STACK = (
     ("Languages", ("Swift", "Objective-C", "JavaScript", "TypeScript", "Python", "Kotlin", "Dart")),
-    ("App frameworks", ("SwiftUI", "UIKit", "Flutter", "Jetpack Compose")),
+    ("App frameworks", ("SwiftUI", "UIKit", "Flutter", "Jetpack Compose", "React Native", "NitroUI")),
     ("Databases", ("SQLite", "MariaDB", "PostgreSQL", "Convex")),
-    ("Web frontend", ("Tailwind CSS", "Zola")),
+    ("Web frontend", ("React", "Tailwind CSS", "Vite", "Zola")),
+    ("Infrastructure", ("Ansible",)),
 )
 
 def stack_description():
@@ -305,7 +306,7 @@ def build_stack():
     for r, (cat, items) in enumerate(STACK):
         parts.append(f'<g class="ln" style="animation-delay:{TIMING["stack_rows"]+r*TIMING["stack_step"]:.2f}s">')
         parts.append(f'<text x="{X}" y="{y+28}" fill="#D0D0D4" style="font-size:31px">{e(cat)}</text>')
-        y += 34
+        y += 44
         x = X
         for it in items:
             w = round(advance(it) + 30, 1)
@@ -317,7 +318,7 @@ def build_stack():
             parts.append(f'<text x="{x+15:.1f}" y="{y+24}" font-weight="700" class="cy" style="font-size:{fontsize}px">{e(it)}</text>')
             x += w + 10
         parts.append("</g>")
-        y += 53
+        y += 48
     height = ((y+19)//40 + 1)*40
     desc = stack_description()
     return slice_svg(height, "\n".join(parts), title="Tech stack", desc=desc, text=desc)
