@@ -7,6 +7,7 @@ See LICENSE. This adaptation uses only local, static public profile data.
 import base64, html, io, pathlib, re
 
 from functools import lru_cache
+import argparse
 from fontTools import subset
 from fontTools.ttLib import TTFont
 from fontTools.varLib.instancer import instantiateVariableFont
@@ -24,8 +25,8 @@ e = html.escape
 # Seconds from each SVG's load. Matching offsets make the linked README slices
 # read as one session; no external script or dependency on a replay plugin.
 TIMING = {
-    "type": .14, "name": .58, "intro": .79, "intro_step": .16, "cursor": 1.08,
-    "links": 1.23, "primary": 1.38, "social": 1.55, "link_step": .07,
+    "type": .14, "name": .58, "intro": .79, "intro_step": .16, "cursor": 1.20,
+    "links": 1.39, "primary": 1.51, "social": 1.65, "link_step": .07,
     "projects": 1.88, "cards": 2.05, "card_step": .12,
     "stack": 2.60, "stack_rows": 2.78, "stack_step": .12, "footer": 3.29,
 }
@@ -113,9 +114,9 @@ def slice_svg(h, body, *, title, desc, text, top=False, bottom=False, css="", de
 
 
 def heading(y, name, counter):
-    return f'''<text x="{X}" y="{y}" font-weight="700" fill="{RED}" filter="url(#g)" opacity=".8" style="font-size:34px">~/</text>
-<text x="{X}" y="{y}" font-weight="700" style="font-size:34px"><tspan class="cy">~/</tspan><tspan class="wh">{e(name)}</tspan></text>
-<text x="{FR-36}" y="{y}" text-anchor="end" letter-spacing="2" fill="#6e7681" style="font-size:20px">{e(counter)}</text>
+    return f'''<text x="{X}" y="{y}" font-weight="700" fill="{RED}" filter="url(#g)" opacity=".8" style="font-size:42px">~/</text>
+<text x="{X}" y="{y}" font-weight="700" style="font-size:42px"><tspan class="cy">~/</tspan><tspan class="wh">{e(name)}</tspan></text>
+<text x="{FR-36}" y="{y}" text-anchor="end" letter-spacing="2" fill="#6e7681" style="font-size:26px">{e(counter)}</text>
 <line x1="{X}" y1="{y+14}" x2="{FR-36}" y2="{y+14}" stroke="{RED}" stroke-opacity=".4"/>
 <line x1="{X}" y1="{y+14}" x2="{X+120}" y2="{y+14}" stroke="{RED}" stroke-width="2"/>
 <line x1="{X}" y1="{y+14}" x2="{X+120}" y2="{y+14}" stroke="{RED}" stroke-width="3" filter="url(#g)"/>'''
@@ -137,11 +138,11 @@ def stagger(rows, y0, lh, delay0=0.15, step=0.12):
 
 # ─────────────────────────────── header ───────────────────────────────
 def build_header():
-    bar_left, bar_right = "STALIN KAY / PROFILE", "DEVELOPER"
+    bar_left, bar_right = "STALIN KAY / " + EDITION.upper(), "PROFILE"
     name = "STALIN KAY"
     lines = ["I build apps for iPhone, iPad,", "Mac, and Android."]
     text = bar_left + bar_right + name + "$ whoami>>" + "".join(lines)
-    h = 320
+    h = 440
     css = f"""@keyframes type{{from{{width:0}}to{{width:140px}}}}
 @keyframes gm{{0%,65%,100%{{transform:translate(0,0)}}75%{{transform:translate(5px,-1px)}}82%{{transform:translate(-3px,1px)}}91%{{transform:translate(2px,0)}}}}
 @keyframes gc{{0%,65%,100%{{transform:translate(0,0)}}75%{{transform:translate(-5px,1px)}}82%{{transform:translate(4px,-1px)}}91%{{transform:translate(-2px,0)}}}}
@@ -153,32 +154,34 @@ def build_header():
 <filter id="tglow" x="-5%" y="-40%" width="110%" height="180%"><feGaussianBlur stdDeviation="9"/></filter>
 <filter id="sglow" x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur stdDeviation="3"/></filter>
 <clipPath id="typeclip"><rect class="typing" x="{X}" y="80" width="140" height="30"/></clipPath>"""
-    dotx = FR - 132
-    rows = [f'<text class="fg" style="font-size:28px" x="{X}" y="{{y}}"><tspan class="cy">&gt;&gt;</tspan> {e(lines[0])}</text>',
-            f'<text class="fg" style="font-size:28px" x="{X}" y="{{y}}"><tspan class="cy">&gt;&gt;</tspan> {e(lines[1])}</text>']
-    desc_lines, _ = stagger(rows, 231, 34, delay0=TIMING["intro"]-TIMING["intro_step"], step=TIMING["intro_step"])
+    dotx = FR - 173
+    role = "Software Engineer · Marketer · Music Producer"
+    rows = [f'<text class="fg" style="font-size:35px" x="{X}" y="{{y}}"><tspan class="cy">&gt;&gt;</tspan> {e(lines[0])}</text>',
+            f'<text class="fg" style="font-size:35px" x="{X}" y="{{y}}"><tspan class="cy">&gt;&gt;</tspan> {e(lines[1])}</text>']
+    desc_lines, _ = stagger(rows, 321, 42, delay0=TIMING["intro"]+.06, step=TIMING["intro_step"])
     body = f'''<rect x="{FL}" y="{M}" width="{FR-FL}" height="34" fill="{RED}" fill-opacity=".08"/>
 <line x1="{FL}" y1="{M+34}" x2="{FR}" y2="{M+34}" stroke="{RED}" stroke-opacity=".5"/>
-<text x="{FL+16}" y="{M+22}" letter-spacing="1" class="cy" style="font-size:18px">{e(bar_left)}</text>
-<text x="{FR-20}" y="{M+22}" letter-spacing="1" class="dim" text-anchor="end" style="font-size:18px">{e(bar_right)}</text>
+<text x="{FL+16}" y="{M+22}" letter-spacing="1" class="cy" style="font-size:24px">{e(bar_left)}</text>
+<text x="{FR-20}" y="{M+22}" letter-spacing="1" class="dim" text-anchor="end" style="font-size:24px">{e(bar_right)}</text>
 <circle class="dot" cx="{dotx}" cy="{M+18}" r="4" fill="{YELLOW}"/>
 <circle class="dot" cx="{dotx}" cy="{M+18}" r="4" fill="{YELLOW}" filter="url(#sglow)"/>
-<g clip-path="url(#typeclip)"><text x="{X}" y="102" class="dim" style="font-size:25px"><tspan class="gr">$</tspan> whoami</text></g>
+<g clip-path="url(#typeclip)"><text x="{X}" y="102" class="dim" style="font-size:32px"><tspan class="gr">$</tspan> whoami</text></g>
 <g class="name" font-weight="800" letter-spacing="2" style="font-size:82px">
 <text x="{X}" y="172" fill="{RED}" opacity=".55" filter="url(#tglow)" style="font-size:82px">{name}</text>
 <g class="gm"><text x="{X+4}" y="172" fill="{MAGENTA}" opacity=".88" style="font-size:82px">{name}</text></g>
 <g class="gc"><text x="{X-4}" y="172" fill="{YELLOW}" opacity=".95" style="font-size:82px">{name}</text></g>
 <text x="{X}" y="172" fill="#F9F9FA" style="font-size:82px">{name}</text>
 </g>
+<g class="ln" style="animation-delay:{TIMING["intro"]-.04:.2f}s"><text x="{X}" y="222" fill="{YELLOW}" font-weight="700" style="font-size:39px">Software Engineer · Marketer</text><text x="{X}" y="265" fill="{YELLOW}" font-weight="700" style="font-size:39px">Music Producer</text></g>
 {desc_lines}
 <g class="ln" style="animation-delay:{TIMING["cursor"]:.2f}s">
-<text x="{X}" y="304" class="gr">$</text>
-<rect class="cursor" x="{X+18}" y="291" width="10" height="17" fill="{RED}"/>
-<rect class="cursor" x="{X+18}" y="291" width="10" height="17" fill="{RED}" filter="url(#sglow)"/>
+<text x="{X}" y="399" class="gr">$</text>
+<rect class="cursor" x="{X+18}" y="387" width="10" height="17" fill="{RED}"/>
+<rect class="cursor" x="{X+18}" y="387" width="10" height="17" fill="{RED}" filter="url(#sglow)"/>
 </g>
 <rect x="{FL}" y="{M+35}" width="{FR-FL}" height="{h-M-35}" fill="url(#scan)"/>'''
     return slice_svg(h, body, title="Stalin Kay",
-                     desc="I build apps for iPhone, iPad, Mac, and Android.",
+                     desc=role + ". I build apps for iPhone, iPad, Mac, and Android.",
                      text=text, top=True, css=css, defs=defs, weights=(400, 700, 800))
 
 
@@ -236,7 +239,7 @@ SOCIAL = (("x", "X", "https://x.com/stalinkay"), ("threads", "Threads", "https:/
           ("linkedin", "LinkedIn", "https://na.linkedin.com/in/stalinkay"), ("instagram", "Instagram", "https://www.instagram.com/stalinkay"))
 
 def section(name, n):
-    body = f'<g class="ln" style="animation-delay:{TIMING[name]:.2f}s">' + heading(38, name, n) + "</g>"
+    body = f'<g class="ln" style="animation-delay:{TIMING[name]:.2f}s">' + heading(46, name, n) + "</g>"
     return slice_svg(80, body, title=name, desc="", text=name+n)
 
 def arrow(x, y):
@@ -251,39 +254,40 @@ def clipped_panel(x, y, w, h):
 def build_card(p, i):
     p_id, name, tag, lines, url = p
     x, w = (X if i % 2 == 0 else 10), 378
-    labelw = 23 + len(tag) * 10
+    labelw = 24 + len(tag) * 13
     desc = " ".join(lines)
-    font = 37 if p_id == "font-wizard" else 40
+    font = 40 if p_id == "font-wizard" else 48
     tx = x+18
     body = f'''<g class="ln" style="animation-delay:{TIMING["cards"]+i*TIMING["card_step"]:.2f}s">
 {clipped_panel(x, 8, w, 181)}
 <text x="{tx}" y="59" font-weight="800" fill="#F9F9FA" style="font-size:{font}px">{e(name)}</text>
 {arrow(x+w-33,41)}
-<rect x="{tx}" y="72" width="{labelw}" height="26" fill="none" stroke="{YELLOW}" stroke-opacity=".64"/>
-<text x="{tx+9}" y="91" font-weight="700" fill="{YELLOW}" style="font-size:18px">{e(tag)}</text>
-<text x="{tx}" y="133" class="fg" style="font-size:25px">{e(lines[0])}</text>
-<text x="{tx}" y="163" class="fg" style="font-size:25px">{e(lines[1])}</text>
+<rect x="{tx}" y="72" width="{labelw}" height="34" fill="none" stroke="{YELLOW}" stroke-opacity=".64"/>
+<text x="{tx+9}" y="97" font-weight="700" fill="{YELLOW}" style="font-size:24px">{e(tag)}</text>
+<text x="{tx}" y="139" class="fg" style="font-size:34px">{e(lines[0])}</text>
+<text x="{tx}" y="174" class="fg" style="font-size:34px">{e(lines[1])}</text>
 </g>'''
     return half_slice(200, "L" if i%2==0 else "R", body, title=name, desc=desc,
                       text=name+tag+desc, weights=(400,700,800))
 
 def build_link_button(k, buttons, size, gap):
+    phase = (1.78 if buttons==SOCIAL[2:] else TIMING["social"]) if buttons[0] in SOCIAL else TIMING["primary"]
     _, label, url = buttons[k]
     seg = W // len(buttons)
     x = X + k*(size+gap) - seg*k
     side = "L" if k == 0 else "R" if k == len(buttons)-1 else "-"
-    font = 29 if seg==440 else 24
-    body = f'''<g class="ln" style="animation-delay:{TIMING["primary" if seg==HW else "social"]+k*TIMING["link_step"]:.2f}s">
+    font = 36 if seg==440 else 28
+    body = f'''<g class="ln" style="animation-delay:{phase+k*TIMING["link_step"]:.2f}s">
 {clipped_panel(x, 8, size, 60)}
 <text x="{x+15}" y="47" font-weight="700" class="wh" style="font-size:{font}px">{e(label)}</text>
-{arrow(x+size-30,34)}
+{arrow(x+size-41,33) if seg==440 else ""}
 </g>'''
     return half_slice(80, side, body, title=label, desc=label, text=label, segment=seg, origin=k*seg)
 
 STACK = (
     ("Languages", ("Swift", "Objective-C", "JavaScript", "TypeScript", "Python", "Kotlin", "Dart")),
     ("App frameworks", ("SwiftUI", "UIKit", "Flutter", "Jetpack Compose")),
-    ("Databases", ("SQLite", "MariaDB", "PostgreSQL")),
+    ("Databases", ("SQLite", "MariaDB", "PostgreSQL", "Convex")),
     ("Web frontend", ("Tailwind CSS", "Zola")),
 )
 
@@ -292,41 +296,88 @@ def stack_description():
 
 def build_stack():
     # Labeled rows, prompt chevron, and corner-accented chips from the upstream stack panel.
-    parts = [f'<g class="ln" style="animation-delay:{TIMING["stack"]:.2f}s">' + heading(38, "tech stack", "03") + "</g>"]
-    y = 76
-    fontsize = 26
+    parts = [f'<g class="ln" style="animation-delay:{TIMING["stack"]:.2f}s">' + heading(46, "tech stack", "03" if EDITION=="github" else "02") + "</g>"]
+    y = 78
+    fontsize = 33
     font = TTFont(io.BytesIO(font_at_weight(700)))
     cmap, widths = font.getBestCmap(), font["hmtx"].metrics
     advance = lambda word: sum(widths[cmap[ord(c)]][0] for c in word) * fontsize / font["head"].unitsPerEm
     for r, (cat, items) in enumerate(STACK):
         parts.append(f'<g class="ln" style="animation-delay:{TIMING["stack_rows"]+r*TIMING["stack_step"]:.2f}s">')
-        parts.append(f'<text x="{X}" y="{y+29}" class="fg" style="font-size:21px">{e(cat)}</text>')
-        parts.append(f'<text x="{X+174}" y="{y+29}" class="cy" style="font-size:25px">›</text>')
-        x = X + 200
+        parts.append(f'<text x="{X}" y="{y+28}" fill="#D0D0D4" style="font-size:31px">{e(cat)}</text>')
+        y += 40
+        x = X
         for it in items:
-            w = round(advance(it) + 24, 1)
+            w = round(advance(it) + 30, 1)
             if x + w > FR-36:
-                y += 47
-                x = X + 200
-            parts.append(f'<rect x="{x:.1f}" y="{y}" width="{w}" height="38" fill="#111115" stroke="{RED}" stroke-opacity=".65"/>')
+                y += 53
+                x = X
+            parts.append(f'<rect x="{x:.1f}" y="{y}" width="{w}" height="44" fill="#111115" stroke="{RED}" stroke-opacity=".65"/>')
             parts.append(f'<path d="M{x:.1f} {y+8}V{y}H{x+8:.1f}" fill="none" stroke="{RED}" stroke-width="2"/>')
-            parts.append(f'<text x="{x+12:.1f}" y="{y+27}" font-weight="700" class="cy" style="font-size:{fontsize}px">{e(it)}</text>')
+            parts.append(f'<text x="{x+15:.1f}" y="{y+32}" font-weight="700" class="cy" style="font-size:{fontsize}px">{e(it)}</text>')
             x += w + 10
         parts.append("</g>")
-        y += 60
+        y += 67
     height = ((y+19)//40 + 1)*40
     desc = stack_description()
     return slice_svg(height, "\n".join(parts), title="Tech stack", desc=desc, text=desc)
 
 
+EDITION = "github"
+
+def log_card(p, i):
+    key, name, tag, lines, url = p
+    index = f"{i+1:02d}"
+    desc = " ".join(lines)
+    delay = TIMING["cards"] + i * TIMING["card_step"]
+    body = f'''<g class="ln" style="animation-delay:{delay:.2f}s">
+{clipped_panel(X, 9, FR-36-X, 139)}
+<text x="{X+18}" y="53" class="cy" font-weight="700" style="font-size:30px">{index}</text>
+<text x="{X+80}" y="64" class="wh" font-weight="800" style="font-size:52px">{e(name)}</text>
+{arrow(FR-85,45)}
+<text x="{X+80}" y="116" class="fg" style="font-size:34px">{e(desc)}</text>
+</g>'''
+    return slice_svg(160,body,title=name,desc=desc,text=index+name+desc,weights=(400,700,800))
+
+def calmer_type(svg):
+    """Keep the terminal hierarchy without oversized type."""
+    sizes = {82: 65, 52: 43, 48: 38, 42: 32, 40: 34, 39: 30, 36: 28,
+             35: 26, 34: 25, 33: 25, 32: 27, 31: 23, 30: 24, 28: 24,
+             27: 23, 26: 20, 25: 21, 24: 19}
+    return re.sub(r"font-size:(\d+)px",
+                  lambda m: f"font-size:{sizes.get(int(m[1]), int(m[1]))}px", svg)
+
+
+def slow_motion(svg):
+    """Give the terminal sequence more time without changing reduced motion."""
+    def scale(match):
+        return re.sub(r"(?<![\w.])(?:\d+(?:\.\d+)?|\.\d+)s\b",
+                      lambda t: f"{float(t[0][:-1])*1.24:.2f}s", match[0])
+    return re.sub(r"\banimation(?:-delay)?\s*:[^;}\"\n]+", scale, svg)
+
+
 def main():
-    OUT.mkdir(exist_ok=True)
-    assets = {"header":build_header(), "links":section("links","01"), "projects":section("projects","02"), "stack":build_stack(), "footer":build_footer()}
-    assets.update({p[0]:build_card(p,i) for i,p in enumerate(PROJECTS)})
-    for buttons, size, gap in ((PRIMARY,378,20),(SOCIAL,164,40)):
+    global EDITION, OUT
+    p = argparse.ArgumentParser()
+    preferred = (HERE/"edition.txt").read_text().strip() if (HERE/"edition.txt").exists() else "github"
+    p.add_argument("--edition", choices=("github","gitlab"), default=preferred)
+    p.add_argument("--out", type=pathlib.Path, default=OUT)
+    args = p.parse_args()
+    EDITION, OUT = args.edition, args.out
+    OUT.mkdir(parents=True, exist_ok=True)
+    if EDITION == "gitlab":
+        TIMING.update({"stack":1.88,"stack_rows":2.04,"projects":2.58,"cards":2.75,"footer":3.42})
+    assets = {"header":build_header(), "links":section("links","01"),
+              "projects":section("projects","02" if EDITION=="github" else "03"),
+              "stack":build_stack(), "footer":build_footer()}
+    renderer = build_card if EDITION=="github" else log_card
+    assets.update({p[0]:renderer(p,i) for i,p in enumerate(PROJECTS)})
+    groups = ((PRIMARY,378,20),(SOCIAL,164,40)) if EDITION=="github" else (
+        (PRIMARY,378,20),(SOCIAL[:2],378,20),(SOCIAL[2:],378,20))
+    for buttons, size, gap in groups:
         assets.update({p[0]:build_link_button(i,buttons,size,gap) for i,p in enumerate(buttons)})
     for name, svg in assets.items():
-        (OUT/(name+".svg")).write_text(svg, encoding="utf-8")
+        (OUT/(name+".svg")).write_text(slow_motion(calmer_type(svg)), encoding="utf-8")
 
 if __name__ == "__main__":
     main()

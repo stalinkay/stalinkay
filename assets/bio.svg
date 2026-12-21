@@ -8,9 +8,9 @@ text{font-family:'Exo 2',sans-serif;font-size:15px}
 @keyframes fadein{from{opacity:0;transform:translateX(-6px)}to{opacity:1;transform:none}}
 @keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
-.ln{animation:fadein .28s ease-out both}
-.cursor{animation:blink 1.05s step-end 3}
-.dot{animation:pulse 2s ease-in-out 2}
+.ln{animation:fadein 0.35s ease-out both}
+.cursor{animation:blink 1.30s step-end 3}
+.dot{animation:pulse 2.48s ease-in-out 2}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 <defs>
@@ -21,11 +21,11 @@ text{font-family:'Exo 2',sans-serif;font-size:15px}
 <path d="M16 -40V120" fill="none" stroke="#E4002B" stroke-width="3" opacity=".52" filter="url(#glow)"/>
 <rect x="16" y="0" width="424" height="80" fill="#08080B"/>
 <rect x="16" y="0" width="424" height="80" fill="url(#grid)"/>
-<g class="ln" style="animation-delay:1.38s">
+<g class="ln" style="animation-delay:1.87s">
 <path d="M52 8H417L430 21V68H65L52 55Z" fill="#111115" stroke="#E4002B" stroke-opacity=".52"/>
 <path d="M417 8l13 13" stroke="#E4002B" stroke-width="2"/>
-<text x="67" y="47" font-weight="700" class="wh" style="font-size:29px">Bio</text>
-<path d="M400 47l13-13M402 34h11v11" fill="none" stroke="#FFCD00" stroke-width="2"/>
+<text x="67" y="47" font-weight="700" class="wh" style="font-size:28px">Bio</text>
+<path d="M389 46l13-13M391 33h11v11" fill="none" stroke="#FFCD00" stroke-width="2"/>
 </g>
 <path d="M16 0V80" fill="none" stroke="#E4002B" stroke-width="1.2"/>
 </svg>
