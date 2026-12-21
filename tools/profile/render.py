@@ -142,7 +142,7 @@ def build_header():
     name = "STALIN KAY"
     lines = ["I build apps for iPhone, iPad,", "Mac, and Android."]
     text = bar_left + bar_right + name + "$ whoami>>" + "".join(lines)
-    h = 440
+    h = 360
     css = f"""@keyframes type{{from{{width:0}}to{{width:140px}}}}
 @keyframes gm{{0%,65%,100%{{transform:translate(0,0)}}75%{{transform:translate(5px,-1px)}}82%{{transform:translate(-3px,1px)}}91%{{transform:translate(2px,0)}}}}
 @keyframes gc{{0%,65%,100%{{transform:translate(0,0)}}75%{{transform:translate(-5px,1px)}}82%{{transform:translate(4px,-1px)}}91%{{transform:translate(-2px,0)}}}}
@@ -158,7 +158,7 @@ def build_header():
     role = "Software Engineer · Marketer · Music Producer"
     rows = [f'<text class="fg" style="font-size:35px" x="{X}" y="{{y}}"><tspan class="cy">&gt;&gt;</tspan> {e(lines[0])}</text>',
             f'<text class="fg" style="font-size:35px" x="{X}" y="{{y}}"><tspan class="cy">&gt;&gt;</tspan> {e(lines[1])}</text>']
-    desc_lines, _ = stagger(rows, 321, 42, delay0=TIMING["intro"]+.06, step=TIMING["intro_step"])
+    desc_lines, _ = stagger(rows, 268, 28, delay0=TIMING["intro"]+.06, step=TIMING["intro_step"])
     body = f'''<rect x="{FL}" y="{M}" width="{FR-FL}" height="34" fill="{RED}" fill-opacity=".08"/>
 <line x1="{FL}" y1="{M+34}" x2="{FR}" y2="{M+34}" stroke="{RED}" stroke-opacity=".5"/>
 <text x="{FL+16}" y="{M+22}" letter-spacing="1" class="cy" style="font-size:24px">{e(bar_left)}</text>
@@ -172,12 +172,12 @@ def build_header():
 <g class="gc"><text x="{X-4}" y="172" fill="{YELLOW}" opacity=".95" style="font-size:82px">{name}</text></g>
 <text x="{X}" y="172" fill="#F9F9FA" style="font-size:82px">{name}</text>
 </g>
-<g class="ln" style="animation-delay:{TIMING["intro"]-.04:.2f}s"><text x="{X}" y="222" fill="{YELLOW}" font-weight="700" style="font-size:39px">Software Engineer · Marketer</text><text x="{X}" y="265" fill="{YELLOW}" font-weight="700" style="font-size:39px">Music Producer</text></g>
+<g class="ln" style="animation-delay:{TIMING["intro"]-.04:.2f}s"><text x="{X}" y="211" fill="{YELLOW}" font-weight="700" style="font-size:21px">Software Engineer · Marketer</text><text x="{X}" y="237" fill="{YELLOW}" font-weight="700" style="font-size:21px">Music Producer</text></g>
 {desc_lines}
 <g class="ln" style="animation-delay:{TIMING["cursor"]:.2f}s">
-<text x="{X}" y="399" class="gr">$</text>
-<rect class="cursor" x="{X+18}" y="387" width="10" height="17" fill="{RED}"/>
-<rect class="cursor" x="{X+18}" y="387" width="10" height="17" fill="{RED}" filter="url(#sglow)"/>
+<text x="{X}" y="329" class="gr">$</text>
+<rect class="cursor" x="{X+18}" y="317" width="10" height="17" fill="{RED}"/>
+<rect class="cursor" x="{X+18}" y="317" width="10" height="17" fill="{RED}" filter="url(#sglow)"/>
 </g>
 <rect x="{FL}" y="{M+35}" width="{FR-FL}" height="{h-M-35}" fill="url(#scan)"/>'''
     return slice_svg(h, body, title="Stalin Kay",
@@ -298,26 +298,26 @@ def build_stack():
     # Labeled rows, prompt chevron, and corner-accented chips from the upstream stack panel.
     parts = [f'<g class="ln" style="animation-delay:{TIMING["stack"]:.2f}s">' + heading(46, "tech stack", "03" if EDITION=="github" else "02") + "</g>"]
     y = 78
-    fontsize = 33
+    fontsize = 19
     font = TTFont(io.BytesIO(font_at_weight(700)))
     cmap, widths = font.getBestCmap(), font["hmtx"].metrics
     advance = lambda word: sum(widths[cmap[ord(c)]][0] for c in word) * fontsize / font["head"].unitsPerEm
     for r, (cat, items) in enumerate(STACK):
         parts.append(f'<g class="ln" style="animation-delay:{TIMING["stack_rows"]+r*TIMING["stack_step"]:.2f}s">')
         parts.append(f'<text x="{X}" y="{y+28}" fill="#D0D0D4" style="font-size:31px">{e(cat)}</text>')
-        y += 40
+        y += 34
         x = X
         for it in items:
             w = round(advance(it) + 30, 1)
             if x + w > FR-36:
-                y += 53
+                y += 42
                 x = X
-            parts.append(f'<rect x="{x:.1f}" y="{y}" width="{w}" height="44" fill="#111115" stroke="{RED}" stroke-opacity=".65"/>')
+            parts.append(f'<rect x="{x:.1f}" y="{y}" width="{w}" height="34" fill="#111115" stroke="{RED}" stroke-opacity=".65"/>')
             parts.append(f'<path d="M{x:.1f} {y+8}V{y}H{x+8:.1f}" fill="none" stroke="{RED}" stroke-width="2"/>')
-            parts.append(f'<text x="{x+15:.1f}" y="{y+32}" font-weight="700" class="cy" style="font-size:{fontsize}px">{e(it)}</text>')
+            parts.append(f'<text x="{x+15:.1f}" y="{y+24}" font-weight="700" class="cy" style="font-size:{fontsize}px">{e(it)}</text>')
             x += w + 10
         parts.append("</g>")
-        y += 67
+        y += 53
     height = ((y+19)//40 + 1)*40
     desc = stack_description()
     return slice_svg(height, "\n".join(parts), title="Tech stack", desc=desc, text=desc)
@@ -332,7 +332,7 @@ def log_card(p, i):
     delay = TIMING["cards"] + i * TIMING["card_step"]
     body = f'''<g class="ln" style="animation-delay:{delay:.2f}s">
 {clipped_panel(X, 9, FR-36-X, 139)}
-<text x="{X+18}" y="53" class="cy" font-weight="700" style="font-size:30px">{index}</text>
+<text x="{X+18}" y="53" class="cy" font-weight="700" style="font-size:18px">{index}</text>
 <text x="{X+80}" y="64" class="wh" font-weight="800" style="font-size:52px">{e(name)}</text>
 {arrow(FR-85,45)}
 <text x="{X+80}" y="116" class="fg" style="font-size:34px">{e(desc)}</text>
@@ -341,8 +341,8 @@ def log_card(p, i):
 
 def calmer_type(svg):
     """Keep the terminal hierarchy without oversized type."""
-    sizes = {82: 65, 52: 43, 48: 38, 42: 32, 40: 34, 39: 30, 36: 28,
-             35: 26, 34: 25, 33: 25, 32: 27, 31: 23, 30: 24, 28: 24,
+    sizes = {82: 65, 52: 29, 48: 26, 42: 32, 40: 24, 36: 28,
+             35: 20, 34: 21, 32: 27, 31: 18, 28: 24,
              27: 23, 26: 20, 25: 21, 24: 19}
     return re.sub(r"font-size:(\d+)px",
                   lambda m: f"font-size:{sizes.get(int(m[1]), int(m[1]))}px", svg)
