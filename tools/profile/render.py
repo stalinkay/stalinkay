@@ -287,9 +287,11 @@ def build_link_button(k, buttons, size, gap):
 STACK = (
     ("Languages", ("Swift", "Objective-C", "JavaScript", "TypeScript", "Python", "Kotlin", "Dart")),
     ("App frameworks", ("SwiftUI", "UIKit", "Flutter", "Jetpack Compose", "React Native", "NitroUI")),
+    ("Apple SDKs", ("StoreKit", "SwiftData")),
     ("Databases", ("SQLite", "MariaDB", "PostgreSQL", "Convex")),
     ("Web frontend", ("React", "Tailwind CSS", "Vite", "Zola")),
-    ("Infrastructure", ("Ansible",)),
+    ("Backend & infrastructure", ("Appwrite", "Ansible", "Docker Compose", "Traefik")),
+    ("Build & release", ("GitLab CI", "Fastlane")),
 )
 
 def stack_description():
